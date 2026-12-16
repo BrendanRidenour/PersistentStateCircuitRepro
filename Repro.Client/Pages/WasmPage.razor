@@ -1,0 +1,18 @@
+﻿@page "/wasm"
+@rendermode InteractiveWebAssembly
+
+<PageTitle>WebAssembly</PageTitle>
+
+<h1>WebAssembly</h1>
+
+<p>
+    This page is the control: the same component rendered as InteractiveWebAssembly. Program.cs
+    holds the native runtime file for 10 seconds, so press Set value while the first line below
+    still says interactive: False.
+</p>
+<p>
+    Expected and actual: the value stays when the first line changes to interactive: True, because
+    the WebAssembly runtime reads the persisted state after the POST replaced it.
+</p>
+
+<StateForm />

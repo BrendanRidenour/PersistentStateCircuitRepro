@@ -1,0 +1,23 @@
+﻿@inject ILogger<StateForm> Logger
+
+<p>Renderer: @RendererInfo.Name, interactive: @RendererInfo.IsInteractive</p>
+<p>Value: @(Value ?? "(none)")</p>
+
+<EditForm Model="this" FormName="set-value" Enhance OnValidSubmit="SetValue">
+    <button type="submit" class="btn btn-primary">Set value</button>
+</EditForm>
+
+@code {
+    [PersistentState]
+    public string? Value { get; set; }
+
+    protected override void OnInitialized()
+        => Logger.LogInformation("StateForm initialized: renderer={Renderer} interactive={Interactive} value={Value}",
+            RendererInfo.Name, RendererInfo.IsInteractive, Value ?? "(none)");
+
+    private void SetValue()
+    {
+        Value = $"set by post at {DateTime.Now:HH:mm:ss}";
+        Logger.LogInformation("StateForm handler ran: value={Value}", Value);
+    }
+}

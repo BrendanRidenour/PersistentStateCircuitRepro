@@ -10,6 +10,22 @@ builder.Services.AddRazorComponents()
 
 var app = builder.Build();
 
+// Holds the request each interactive runtime needs to start, so the form can be posted before
+// the runtime connects: the circuit's negotiate for Server, the native runtime for WebAssembly.
+var hold = TimeSpan.FromSeconds(10);
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path.Value ?? "";
+    if (path.StartsWith("/_blazor/negotiate", StringComparison.Ordinal)
+        || (path.StartsWith("/_framework/dotnet.native", StringComparison.Ordinal)
+            && path.EndsWith(".wasm", StringComparison.Ordinal)))
+    {
+        app.Logger.LogInformation("Holding {Path} for {Seconds}s", path, hold.TotalSeconds);
+        await Task.Delay(hold, context.RequestAborted);
+    }
+    await next(context);
+});
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

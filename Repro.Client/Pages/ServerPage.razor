@@ -1,0 +1,21 @@
+﻿@page "/server"
+@rendermode InteractiveServer
+
+<PageTitle>Server</PageTitle>
+
+<h1>Server</h1>
+
+<p>
+    This page prerenders, then connects a Blazor Server circuit. Program.cs holds the circuit's
+    negotiate request for 10 seconds, so press Set value while the first line below still says
+    interactive: False. The enhanced POST runs the handler on the server and the page shows the
+    value it wrote.
+</p>
+<p>
+    Expected: the value stays when the first line changes to interactive: True, as it does on the
+    WebAssembly page. Actual: the circuit renders Value: (none), because its first render restores
+    the state blazor.web.js read at boot, before the POST, and the state the POST wrote is never
+    read.
+</p>
+
+<StateForm />
